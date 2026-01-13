@@ -1,0 +1,19 @@
+[package]
+name = "stabilizer_core"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "stabilizer_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+num-complex = "0.4"
+rustc-hash = "2.0"
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
